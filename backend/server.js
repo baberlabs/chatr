@@ -6,14 +6,15 @@ import { SocketManager } from "./src/realtime/socketManager.js";
 
 dotenv.config();
 
-const PORT = process.env.PORT || 5001;
+const HOST = process.env.HOST || "127.0.0.1";
+const PORT = Number(process.env.PORT || 5001);
 const socketManager = new SocketManager();
 
 const startServer = async () => {
   await connectDB();
   const httpServer = await socketManager.initialise(app);
-  httpServer.listen(PORT, () => {
-    console.log(`Connected to Server >> localhost:${PORT}`);
+  httpServer.listen(PORT, HOST, () => {
+    console.log(`Connected to Server >> ${HOST}:${PORT}`);
   });
 };
 
